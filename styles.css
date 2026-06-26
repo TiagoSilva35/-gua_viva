@@ -59,15 +59,14 @@ img { max-width: 100%; display: block; }
   z-index: 9999;
   display: grid; place-items: center;
   overflow: hidden;
-  animation: introExit 1.4s cubic-bezier(.7,.0,.3,1) 4.6s forwards;
+  animation: introExit 2.2s ease-in-out 4.4s forwards;
 }
 .intro.skipping{
-  animation: introExit 1s cubic-bezier(.7,.0,.3,1) forwards;
+  animation: introExit 1s ease-in-out forwards;
 }
 @keyframes introExit{
-  0%   { transform: translateY(0);     opacity: 1; }
-  60%  { transform: translateY(-30%);  opacity: 1; }
-  100% { transform: translateY(-105%); opacity: 0; visibility: hidden; }
+  0%   { opacity: 1; }
+  100% { opacity: 0; visibility: hidden; }
 }
 
 .water-bg{
@@ -114,36 +113,66 @@ img { max-width: 100%; display: block; }
 .jelly-stage{
   position: relative;
   text-align: center;
-  animation: floatStage 6s ease-in-out infinite;
+  animation:
+    floatStage 6s ease-in-out infinite,
+    swimAway 3.2s cubic-bezier(.4,0,.25,1) 3.4s forwards;
 }
 @keyframes floatStage{
-  0%,100% { transform: translateY(-8px); }
-  50%     { transform: translateY(8px); }
+  0%,100% { transform: translateY(-6px); }
+  50%     { transform: translateY(6px); }
+}
+@keyframes swimAway{
+  0%   { transform: translateY(0)     scale(1); }
+  22%  { transform: translateY(14px)  scale(.95); }  /* compress: wind-up */
+  100% { transform: translateY(-80vh) scale(.85); }  /* jet upward */
 }
 
 .jelly{
   width: min(46vw, 380px);
   height: auto;
   filter: drop-shadow(0 30px 40px rgba(0,30,40,.45));
-  animation: jellyPulse 3.4s ease-in-out infinite;
+  animation:
+    jellyPulse 3.4s ease-in-out infinite,
+    jellyThrust 3.2s cubic-bezier(.4,0,.25,1) 3.4s forwards;
+  transform-origin: 50% 60%;
 }
 @keyframes jellyPulse{
   0%,100% { transform: scaleX(1)    scaleY(1); }
   50%     { transform: scaleX(1.04) scaleY(.96); }
 }
+/* synced with swimAway: bell squeezes hard to push water down */
+@keyframes jellyThrust{
+  0%   { transform: scaleX(1)    scaleY(1);   }
+  22%  { transform: scaleX(1.10) scaleY(.86); }  /* big squish */
+  55%  { transform: scaleX(.94)  scaleY(1.08); } /* stretch as it shoots up */
+  100% { transform: scaleX(.98)  scaleY(1.02); }
+}
+
+.tentacles{
+  transform-box: fill-box;
+  transform-origin: 50% 0%;
+  animation: tentRetract 3.2s cubic-bezier(.4,0,.25,1) 3.4s forwards;
+}
+/* tentacles gather upward to power the impulse */
+@keyframes tentRetract{
+  0%   { transform: scaleY(1)   translateY(0); }
+  22%  { transform: scaleY(.5)  translateY(-4px); }  /* retract */
+  55%  { transform: scaleY(.7)  translateY(-2px); }
+  100% { transform: scaleY(.85) translateY(0); }     /* relaxed, still close to bell */
+}
 .tentacles .t{
   transform-origin: top center;
-  animation: tentSway 4s ease-in-out infinite;
+  animation: tentSway 5s ease-in-out infinite;
 }
-.t1 { animation-delay: 0s;   }
-.t2 { animation-delay: .2s;  }
-.t3 { animation-delay: .4s;  }
-.t4 { animation-delay: .55s; }
-.t5 { animation-delay: .3s;  }
-.t6 { animation-delay: .15s; }
+.t1 { animation-delay: 0s;    }
+.t2 { animation-delay: -.7s;  }
+.t3 { animation-delay: -1.4s; }
+.t4 { animation-delay: -1.9s; }
+.t5 { animation-delay: -1.1s; }
+.t6 { animation-delay: -.4s;  }
 @keyframes tentSway{
-  0%,100% { transform: rotate(-2deg) translateY(0); }
-  50%     { transform: rotate(2deg)  translateY(4px); }
+  0%,100% { transform: rotate(-3deg); }
+  50%     { transform: rotate(3deg); }
 }
 
 .intro-text{

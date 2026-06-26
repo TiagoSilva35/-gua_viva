@@ -21,7 +21,7 @@
   // Auto-dismiss after intro CSS animation runs
   setTimeout(() => {
     body.classList.remove('intro-active');
-  }, 6200);
+  }, 6800);
 
   skipBtn?.addEventListener('click', dismissIntro);
 
