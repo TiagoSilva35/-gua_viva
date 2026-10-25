@@ -4,50 +4,59 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <meta name="description" content="Água-Viva — o brunch mais Açoriano de Lisboa. Bolos lêvedos, queijos das ilhas, comida caseira." />
+<meta name="theme-color" content="#F5F0E4" />
 <title>Água-Viva · Açores em Lisboa</title>
+<script>
+  // Runs before paint: enables JS-only styles and skips the intro for returning visitors
+  (function () {
+    var root = document.documentElement;
+    root.classList.add('js');
+    try {
+      if (sessionStorage.getItem('av-intro') || matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        root.classList.add('no-intro');
+      }
+    } catch (e) {}
+  })();
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
 
 <!-- ============== INTRO / WATER OVERLAY ============== -->
-<div id="intro" class="intro">
+<div id="intro" class="intro" aria-hidden="true">
   <div class="water-bg">
     <div class="ripple ripple-1"></div>
     <div class="ripple ripple-2"></div>
     <div class="ripple ripple-3"></div>
     <div class="bubble" style="--x: 12%; --d: 0s;  --s: 14px;"></div>
     <div class="bubble" style="--x: 28%; --d: 1.4s;--s: 9px;"></div>
-    <div class="bubble" style="--x: 47%; --d: 2.1s;--s: 18px;"></div>
+    <div class="bubble" style="--x: 47%; --d: .3s; --s: 18px;"></div>
     <div class="bubble" style="--x: 63%; --d: .6s; --s: 11px;"></div>
-    <div class="bubble" style="--x: 78%; --d: 2.8s;--s: 15px;"></div>
+    <div class="bubble" style="--x: 78%; --d: 1.8s;--s: 15px;"></div>
     <div class="bubble" style="--x: 90%; --d: 1.1s;--s: 8px;"></div>
   </div>
 
   <div class="jelly-stage">
-    <svg class="jelly" viewBox="0 0 320 420" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <svg class="jelly" viewBox="0 0 320 420" xmlns="http://www.w3.org/2000/svg">
       <defs>
         <radialGradient id="bell" cx="50%" cy="55%" r="55%">
-          <stop offset="0%"  stop-color="#9ED6D2" stop-opacity=".95"/>
-          <stop offset="60%" stop-color="#6BB6B8" stop-opacity=".85"/>
-          <stop offset="100%" stop-color="#3F8C8E" stop-opacity=".7"/>
+          <stop offset="0%"  stop-color="#BFE3DE" stop-opacity=".95"/>
+          <stop offset="60%" stop-color="#6BB6B8" stop-opacity=".88"/>
+          <stop offset="100%" stop-color="#2E7A7C" stop-opacity=".75"/>
         </radialGradient>
         <linearGradient id="tent" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%"  stop-color="#6BB6B8"/>
-          <stop offset="100%" stop-color="#7FB8A4" stop-opacity="0"/>
+          <stop offset="0%"  stop-color="#9ED6D2"/>
+          <stop offset="100%" stop-color="#9ED6D2" stop-opacity="0"/>
         </linearGradient>
       </defs>
 
-      <!-- Bell -->
       <path class="jelly-bell" d="M40,160 C40,80 110,30 160,30 C210,30 280,80 280,160 C280,190 268,205 255,210 C240,200 225,215 215,205 C200,215 185,200 170,210 C155,200 140,215 125,205 C110,215 95,200 80,210 C65,215 50,200 40,160 Z"
-        fill="url(#bell)" stroke="#1E4D2B" stroke-width="2.5"/>
+        fill="url(#bell)" stroke="#10291C" stroke-width="2.5"/>
+      <ellipse cx="120" cy="100" rx="35" ry="18" fill="#F5F0E4" opacity=".35"/>
 
-      <!-- Inner shine -->
-      <ellipse cx="120" cy="100" rx="35" ry="18" fill="#E8F4F2" opacity=".4"/>
-
-      <!-- Tentacles -->
       <g class="tentacles" stroke="url(#tent)" stroke-width="3" fill="none" stroke-linecap="round">
         <path class="t t1" d="M70,200 Q60,260 75,310 Q90,360 70,400"/>
         <path class="t t2" d="M105,210 Q95,270 110,320 Q125,370 105,410"/>
@@ -57,8 +66,7 @@
         <path class="t t6" d="M250,200 Q260,260 245,310 Q230,360 250,400"/>
       </g>
 
-      <!-- Wavy lower edge accents (logo-style) -->
-      <g class="under-strokes" stroke="#1E4D2B" stroke-width="1.6" fill="none" stroke-linecap="round" opacity=".6">
+      <g class="under-strokes" stroke="#10291C" stroke-width="1.6" fill="none" stroke-linecap="round" opacity=".55">
         <path d="M88,215 q10,8 22,0"/>
         <path d="M132,222 q14,8 28,0"/>
         <path d="M178,222 q14,8 28,0"/>
@@ -71,170 +79,226 @@
       <span class="line line-2">Açores em Lisboa</span>
     </div>
   </div>
-
-  <!-- <button id="skipIntro" class="skip-intro" aria-label="Entrar">entrar &nbsp;→</button> -->
 </div>
 
 <!-- ============== NAV ============== -->
 <header class="nav" id="nav">
-  <a href="#top" class="brand">
-    <svg class="brand-mark" viewBox="0 0 60 80" xmlns="http://www.w3.org/2000/svg">
-      <path d="M8,30 C8,16 20,8 30,8 C40,8 52,16 52,30 C52,38 48,42 44,43 C40,40 36,44 32,41 C28,44 24,40 20,43 C16,42 12,38 8,30 Z" fill="#6BB6B8" stroke="#1E4D2B" stroke-width="1.6"/>
-      <g stroke="#6BB6B8" stroke-width="1.4" fill="none" stroke-linecap="round">
-        <path d="M16,43 q-2,12 2,24"/>
-        <path d="M24,44 q-2,14 2,26"/>
-        <path d="M32,44 q2,14 -2,28"/>
-        <path d="M40,44 q2,12 -2,24"/>
-      </g>
-    </svg>
-    <span>Água-Viva</span>
-  </a>
-  <nav class="nav-links">
-    <a href="#sobre">Sobre</a>
-    <a href="#pratos">Pratos</a>
-    <a href="#bolos">Bolos Lêvedos</a>
-    <a href="#visitar">Visitar</a>
-  </nav>
-  <a href="https://www.instagram.com/agua_viva_cafe/" target="_blank" rel="noopener" class="nav-cta">@agua_viva_cafe</a>
+  <div class="nav-bar">
+    <a href="#top" class="brand" aria-label="Água-Viva, início">
+      <svg class="brand-mark" viewBox="0 0 60 80" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path d="M8,30 C8,16 20,8 30,8 C40,8 52,16 52,30 C52,38 48,42 44,43 C40,40 36,44 32,41 C28,44 24,40 20,43 C16,42 12,38 8,30 Z" fill="#6BB6B8" stroke="#10291C" stroke-width="1.6"/>
+        <g stroke="#2E7A7C" stroke-width="1.4" fill="none" stroke-linecap="round">
+          <path d="M16,43 q-2,12 2,24"/>
+          <path d="M24,44 q-2,14 2,26"/>
+          <path d="M32,44 q2,14 -2,28"/>
+          <path d="M40,44 q2,12 -2,24"/>
+        </g>
+      </svg>
+      <span>Água-Viva</span>
+    </a>
+    <nav class="nav-links" id="navLinks" aria-label="Principal">
+      <a href="#sobre">Sobre</a>
+      <a href="#pratos">Pratos</a>
+      <a href="#bolos">Bolos Lêvedos</a>
+      <a href="#visitar">Visitar</a>
+    </nav>
+    <a href="https://www.instagram.com/agua_viva_cafe/" target="_blank" rel="noopener" class="nav-cta">
+      <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17.3" cy="6.7" r="1.1" fill="currentColor"/></svg>
+      <span>@agua_viva_cafe</span>
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navLinks" aria-label="Abrir menu">
+      <span></span><span></span>
+    </button>
+  </div>
 </header>
 
-<!-- ============== HERO ============== -->
 <main id="top">
-<section class="hero reveal">
+
+<!-- ============== HERO ============== -->
+<section class="hero">
   <div class="hero-inner">
-    <p class="kicker">o brunch mais açoriano de lisboa</p>
+    <p class="kicker" data-hero style="--i:0">o brunch mais açoriano de lisboa</p>
     <h1 class="hero-title">
-      <em>Açores</em><br/>em Lisboa
+      <span class="word" data-hero style="--i:1"><em>Açores</em></span>
+      <span class="word" data-hero style="--i:2">em Lisboa</span>
     </h1>
-    <p class="hero-sub">
+    <p class="hero-sub" data-hero style="--i:3">
       Bolos lêvedos feitos por nós, todos os dias. Queijos de diferentes ilhas, doces caseiros, pimenta da terra e muito mais. Isto não é um brunch igual aos outros.
     </p>
-    <div class="hero-cta">
-      <a href="#pratos" class="btn btn-primary">Ver os pratos</a>
+    <div class="hero-cta" data-hero style="--i:4">
+      <a href="#pratos" class="btn btn-primary">
+        Ver os pratos
+        <svg class="btn-arrow" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
       <a href="#visitar" class="btn btn-ghost">Como chegar</a>
     </div>
 
-    <div class="hero-meta">
-      <div><span>9:00 — 16:00</span><small>Aberto · Fechado à 4ª</small></div>
-      <div><span>Rua das Mercês 30</span><small>Ajuda · Lisboa</small></div>
-      <div><span>Pet friendly</span><small>Trazemos quem amamos</small></div>
+    <dl class="hero-meta" data-hero style="--i:5">
+      <div>
+        <dt><span class="status" data-status><i class="status-dot"></i><span data-status-label>9:00 — 16:00</span></span></dt>
+        <dd data-status-detail>Fechado à 4ª feira</dd>
+      </div>
+      <div>
+        <dt>Rua das Mercês 30</dt>
+        <dd>Ajuda · Lisboa</dd>
+      </div>
+      <div>
+        <dt>Pet friendly</dt>
+        <dd>Trazemos quem amamos</dd>
+      </div>
+    </dl>
+  </div>
+
+  <div class="hero-art" aria-hidden="true" data-hero style="--i:2">
+    <div class="porthole">
+      <svg class="orbit-text" viewBox="0 0 200 200">
+        <defs><path id="circlePath" d="M100,100 m-88,0 a88,88 0 1,1 176,0 a88,88 0 1,1 -176,0"/></defs>
+        <text><textPath href="#circlePath">bolos lêvedos · queijos das ilhas · café de especialidade · doces da casa · </textPath></text>
+      </svg>
+      <div class="porthole-water">
+        <span class="ring ring-1"></span>
+        <span class="ring ring-2"></span>
+        <svg viewBox="0 0 320 420" xmlns="http://www.w3.org/2000/svg" class="hero-jelly">
+          <defs>
+            <radialGradient id="bell2" cx="50%" cy="55%" r="55%">
+              <stop offset="0%"  stop-color="#E4F2EE" stop-opacity=".95"/>
+              <stop offset="100%" stop-color="#6BB6B8" stop-opacity=".85"/>
+            </radialGradient>
+          </defs>
+          <g class="hero-jelly-body">
+            <path d="M40,160 C40,80 110,30 160,30 C210,30 280,80 280,160 C280,190 268,205 255,210 C240,200 225,215 215,205 C200,215 185,200 170,210 C155,200 140,215 125,205 C110,215 95,200 80,210 C65,215 50,200 40,160 Z"
+              fill="url(#bell2)" stroke="#10291C" stroke-width="2.2"/>
+            <ellipse cx="120" cy="100" rx="35" ry="18" fill="#FFFFFF" opacity=".35"/>
+            <g stroke="#F5F0E4" stroke-width="2.6" fill="none" stroke-linecap="round" class="tentacles">
+              <path d="M70,200 Q60,260 75,310 Q90,360 70,400"/>
+              <path d="M105,210 Q95,270 110,320 Q125,370 105,410"/>
+              <path d="M140,215 Q130,280 145,335 Q160,385 140,415"/>
+              <path d="M180,215 Q190,280 175,335 Q160,385 180,415"/>
+              <path d="M215,210 Q225,270 210,320 Q195,370 215,410"/>
+              <path d="M250,200 Q260,260 245,310 Q230,360 250,400"/>
+            </g>
+          </g>
+        </svg>
+        <div class="bubble" style="--x: 18%; --d: 0s;  --s: 10px;"></div>
+        <div class="bubble" style="--x: 34%; --d: 2.4s;--s: 6px;"></div>
+        <div class="bubble" style="--x: 58%; --d: 1.2s;--s: 12px;"></div>
+        <div class="bubble" style="--x: 74%; --d: 3.4s;--s: 7px;"></div>
+        <div class="bubble" style="--x: 86%; --d: .8s; --s: 9px;"></div>
+      </div>
     </div>
   </div>
 
-  <div class="hero-art" aria-hidden="true">
-    <svg viewBox="0 0 320 420" xmlns="http://www.w3.org/2000/svg" class="hero-jelly floaty">
-      <defs>
-        <radialGradient id="bell2" cx="50%" cy="55%" r="55%">
-          <stop offset="0%"  stop-color="#9ED6D2" stop-opacity=".9"/>
-          <stop offset="100%" stop-color="#3F8C8E" stop-opacity=".7"/>
-        </radialGradient>
-      </defs>
-      <path d="M40,160 C40,80 110,30 160,30 C210,30 280,80 280,160 C280,190 268,205 255,210 C240,200 225,215 215,205 C200,215 185,200 170,210 C155,200 140,215 125,205 C110,215 95,200 80,210 C65,215 50,200 40,160 Z"
-        fill="url(#bell2)" stroke="#1E4D2B" stroke-width="2.2"/>
-      <g stroke="#6BB6B8" stroke-width="2.4" fill="none" stroke-linecap="round" class="tentacles">
-        <path d="M70,200 Q60,260 75,310 Q90,360 70,400"/>
-        <path d="M105,210 Q95,270 110,320 Q125,370 105,410"/>
-        <path d="M140,215 Q130,280 145,335 Q160,385 140,415"/>
-        <path d="M180,215 Q190,280 175,335 Q160,385 180,415"/>
-        <path d="M215,210 Q225,270 210,320 Q195,370 215,410"/>
-        <path d="M250,200 Q260,260 245,310 Q230,360 250,400"/>
-      </g>
-    </svg>
-    <div class="bubble" style="--x: 12%; --d: 0s;  --s: 14px;"></div>
-    <div class="bubble" style="--x: 28%; --d: 1.4s;--s: 9px;"></div>
-    <div class="bubble" style="--x: 47%; --d: 2.1s;--s: 18px;"></div>
-    <div class="bubble" style="--x: 63%; --d: .6s; --s: 11px;"></div>
-    <div class="bubble" style="--x: 78%; --d: 2.8s;--s: 15px;"></div>
-    <div class="bubble" style="--x: 90%; --d: 1.1s;--s: 8px;"></div>
-  </div>
-
-  <div class="scroll-cue"><span></span> deslize para descobrir</div>
+  <a href="#sobre" class="scroll-cue" data-hero style="--i:6"><span></span> deslize para descobrir</a>
 </section>
 
+<!-- ============== MARQUEE ============== -->
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track">
+    <span>Bolos lêvedos</span><i>✦</i>
+    <span>Queijo de São Jorge</span><i>✦</i>
+    <span>Pimenta da terra</span><i>✦</i>
+    <span>Café de especialidade</span><i>✦</i>
+    <span>Matcha</span><i>✦</i>
+    <span>Doces da casa</span><i>✦</i>
+    <span>Bolos lêvedos</span><i>✦</i>
+    <span>Queijo de São Jorge</span><i>✦</i>
+    <span>Pimenta da terra</span><i>✦</i>
+    <span>Café de especialidade</span><i>✦</i>
+    <span>Matcha</span><i>✦</i>
+    <span>Doces da casa</span><i>✦</i>
+  </div>
+</div>
+
 <!-- ============== SOBRE ============== -->
-<section id="sobre" class="about reveal">
+<section id="sobre" class="about">
   <div class="about-grid">
     <div class="about-text">
-      <p class="kicker">a nossa história</p>
-      <h2>Comida caseira,<br/>de ilha em ilha.</h2>
-      <p>
+      <p class="kicker" data-reveal>a nossa história</p>
+      <h2 data-reveal style="--i:1">Comida caseira,<br/><em>de ilha em ilha.</em></h2>
+      <p data-reveal style="--i:2">
         Trouxemos os sabores dos Açores para a Ajuda. Tudo é feito aqui, à mão, todos os dias —
         desde os <em>bolos lêvedos</em> que cheiram a forno de manhã, até aos doces que acompanham o café.
       </p>
-      <p>
+      <p data-reveal style="--i:3">
         Trabalhamos com produtores das nossas ilhas: queijos de São Jorge, do Pico, da Terceira;
         compotas, mel, pimenta da terra. Comida honesta, sem pressa, para partilhar.
       </p>
-      <ul class="tags">
+      <ul class="tags" data-reveal style="--i:4">
         <li>Café de especialidade</li>
         <li>Matcha</li>
         <li>Produtos açorianos</li>
         <li>Pet friendly</li>
       </ul>
     </div>
-    <div class="about-image">
-      <div class="image-frame">
+    <figure class="about-image">
+      <div class="image-frame arch" data-reveal="clip">
         <img loading="lazy" alt="Mesa com bolos lêvedos, queijos açorianos e doce" src="https://images.unsplash.com/photo-1559054663-e8d23213f55c?auto=format&fit=crop&w=900&q=80"/>
       </div>
-      <div class="floating-note">
+      <figcaption class="floating-note" data-reveal style="--i:3">
         <span>“Jantar é mais do que comer.</span>
         <small>É partilhar. É celebrar. É estar.”</small>
-      </div>
-    </div>
+      </figcaption>
+    </figure>
   </div>
 </section>
 
 <!-- ============== PRATOS ============== -->
-<section id="pratos" class="dishes reveal">
+<section id="pratos" class="dishes">
   <div class="section-head">
-    <p class="kicker">pratos do dia</p>
-    <h2>Sabores que cheiram a casa</h2>
+    <p class="kicker" data-reveal>pratos do dia</p>
+    <h2 data-reveal style="--i:1">Sabores que <em>cheiram a casa</em></h2>
   </div>
 
   <div class="dish-grid">
-    <article class="dish-card" data-tilt>
-      <div class="dish-img" style="background-image:url('https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=900&q=80')"></div>
+    <article class="dish-card" data-reveal style="--i:0">
+      <div class="dish-img"><img loading="lazy" alt="" src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=900&q=80"/></div>
       <div class="dish-info">
+        <span class="dish-num">01</span>
         <h3>Tábua dos Açores</h3>
         <p>Queijos de São Jorge, Pico e Ilha, doce de tomate, marmelada e bolo lêvedo quente.</p>
       </div>
     </article>
 
-    <article class="dish-card" data-tilt>
-      <div class="dish-img" style="background-image:url('https://images.unsplash.com/photo-1473093295043-cdd812d0e601?auto=format&fit=crop&w=900&q=80')"></div>
+    <article class="dish-card" data-reveal style="--i:1">
+      <div class="dish-img"><img loading="lazy" alt="" src="https://images.unsplash.com/photo-1473093295043-cdd812d0e601?auto=format&fit=crop&w=900&q=80"/></div>
       <div class="dish-info">
+        <span class="dish-num">02</span>
         <h3>Bowl da horta</h3>
         <p>Massa fresca, edamame, vegetais salteados e sésamo. Vegetariano, vivo de cor.</p>
       </div>
     </article>
 
-    <article class="dish-card" data-tilt>
-      <div class="dish-img" style="background-image:url('https://images.unsplash.com/photo-1551183053-bf91a1d81141?auto=format&fit=crop&w=900&q=80')"></div>
+    <article class="dish-card" data-reveal style="--i:2">
+      <div class="dish-img"><img loading="lazy" alt="" src="https://images.unsplash.com/photo-1551183053-bf91a1d81141?auto=format&fit=crop&w=900&q=80"/></div>
       <div class="dish-info">
+        <span class="dish-num">03</span>
         <h3>Bolo lêvedo doce</h3>
         <p>Servido morno com manteiga das ilhas e doce de fruta da época.</p>
       </div>
     </article>
 
-    <article class="dish-card" data-tilt>
-      <div class="dish-img" style="background-image:url('https://images.unsplash.com/photo-1525351484163-7529414344d8?auto=format&fit=crop&w=900&q=80')"></div>
+    <article class="dish-card" data-reveal style="--i:0">
+      <div class="dish-img"><img loading="lazy" alt="" src="https://images.unsplash.com/photo-1525351484163-7529414344d8?auto=format&fit=crop&w=900&q=80"/></div>
       <div class="dish-info">
+        <span class="dish-num">04</span>
         <h3>Ovos da Ajuda</h3>
         <p>Ovos mexidos com pimenta da terra, queijo curado e pão de massa-mãe tostado.</p>
       </div>
     </article>
 
-    <article class="dish-card" data-tilt>
-      <div class="dish-img" style="background-image:url('https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=900&q=80')"></div>
+    <article class="dish-card" data-reveal style="--i:1">
+      <div class="dish-img"><img loading="lazy" alt="" src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=900&q=80"/></div>
       <div class="dish-info">
+        <span class="dish-num">05</span>
         <h3>Café de especialidade</h3>
         <p>Grão selecionado, torra suave. Também temos matcha cerimonial.</p>
       </div>
     </article>
 
-    <article class="dish-card" data-tilt>
-      <div class="dish-img" style="background-image:url('https://images.unsplash.com/photo-1488477181946-6428a0291777?auto=format&fit=crop&w=900&q=80')"></div>
+    <article class="dish-card" data-reveal style="--i:2">
+      <div class="dish-img"><img loading="lazy" alt="" src="https://images.unsplash.com/photo-1488477181946-6428a0291777?auto=format&fit=crop&w=900&q=80"/></div>
       <div class="dish-info">
+        <span class="dish-num">06</span>
         <h3>Doces da casa</h3>
         <p>Tudo feito aqui — queijadas, fofas, bolos do dia. O cheiro denuncia.</p>
       </div>
@@ -243,59 +307,65 @@
 </section>
 
 <!-- ============== BOLOS LÊVEDOS ============== -->
-<section id="bolos" class="signature reveal">
+<section id="bolos" class="signature">
   <div class="signature-inner">
     <div class="sig-text">
-      <p class="kicker">a nossa assinatura</p>
-      <h2>Bolos lêvedos,<br/>feitos aqui. Todos os dias.</h2>
-      <p>
+      <p class="kicker" data-reveal>a nossa assinatura</p>
+      <h2 data-reveal style="--i:1">Bolos lêvedos,<br/><em>feitos aqui. Todos os dias.</em></h2>
+      <p data-reveal style="--i:2">
         Levedura, tempo e mão. Cozidos na chapa até dourar, como manda a tradição da ilha de São Miguel.
         Servidos quentes, com manteiga, queijo ou doce — ou simplesmente sozinhos, com café.
       </p>
-      <a href="#visitar" class="btn btn-primary">Provar agora</a>
+      <ol class="sig-steps" data-reveal style="--i:3">
+        <li><span>i.</span>Levedura</li>
+        <li><span>ii.</span>Tempo</li>
+        <li><span>iii.</span>Mão</li>
+      </ol>
+      <a href="#visitar" class="btn btn-light" data-reveal style="--i:4">
+        Provar agora
+        <svg class="btn-arrow" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
     </div>
     <div class="sig-images">
-      <div class="sig-img sig-img-1" style="background-image:url('https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=900&q=80')"></div>
-      <div class="sig-img sig-img-2" style="background-image:url('https://images.unsplash.com/photo-1517433367423-c7e5b0f35086?auto=format&fit=crop&w=900&q=80')"></div>
-      <div class="sig-img sig-img-3" style="background-image:url('https://images.unsplash.com/photo-1490474418585-ba9bad8fd0ea?auto=format&fit=crop&w=900&q=80')"></div>
+      <div class="sig-img sig-img-1" data-reveal="clip"><img loading="lazy" alt="" src="https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=900&q=80"/></div>
+      <div class="sig-img sig-img-2" data-reveal="clip" style="--i:2"><img loading="lazy" alt="" src="https://images.unsplash.com/photo-1517433367423-c7e5b0f35086?auto=format&fit=crop&w=900&q=80"/></div>
+      <div class="sig-img sig-img-3" data-reveal="clip" style="--i:4"><img loading="lazy" alt="" src="https://images.unsplash.com/photo-1490474418585-ba9bad8fd0ea?auto=format&fit=crop&w=900&q=80"/></div>
     </div>
   </div>
 </section>
 
 <!-- ============== VISITAR ============== -->
-<section id="visitar" class="visit reveal">
+<section id="visitar" class="visit">
   <div class="visit-grid">
     <div class="visit-info">
-      <p class="kicker">venha ter connosco</p>
-      <h2>Rua das Mercês, 30<br/><span>Ajuda · Lisboa</span></h2>
+      <p class="kicker" data-reveal>venha ter connosco</p>
+      <h2 data-reveal style="--i:1">Rua das Mercês, 30<br/><span>Ajuda · Lisboa</span></h2>
 
-      <div class="hours">
-        <div><strong>Segunda</strong><span>9:00 — 16:00</span></div>
-        <div><strong>Terça</strong><span>9:00 — 16:00</span></div>
-        <div class="closed"><strong>Quarta</strong><span>fechado</span></div>
-        <div><strong>Quinta</strong><span>9:00 — 16:00</span></div>
-        <div><strong>Sexta</strong><span>9:00 — 16:00</span></div>
-        <div><strong>Sábado</strong><span>9:00 — 16:00</span></div>
-        <div><strong>Domingo</strong><span>9:00 — 16:00</span></div>
-      </div>
+      <ul class="hours" data-reveal style="--i:2">
+        <li data-day="1"><strong>Segunda</strong><span>9:00 — 16:00</span></li>
+        <li data-day="2"><strong>Terça</strong><span>9:00 — 16:00</span></li>
+        <li data-day="3" class="closed"><strong>Quarta</strong><span>Fechado</span></li>
+        <li data-day="4"><strong>Quinta</strong><span>9:00 — 16:00</span></li>
+        <li data-day="5"><strong>Sexta</strong><span>9:00 — 16:00</span></li>
+        <li data-day="6"><strong>Sábado</strong><span>9:00 — 16:00</span></li>
+        <li data-day="0"><strong>Domingo</strong><span>9:00 — 16:00</span></li>
+      </ul>
 
-      <div class="visit-cta">
+      <div class="visit-cta" data-reveal style="--i:3">
         <a href="https://www.instagram.com/agua_viva_cafe/" target="_blank" rel="noopener" class="btn btn-primary">Seguir no Instagram</a>
-        <a href="https://maps.google.com/?q=Rua das Mercês 30, Ajuda, Lisboa" target="_blank" rel="noopener" class="btn btn-ghost">Abrir no mapa</a>
+        <a href="https://maps.google.com/?q=Rua%20das%20Merc%C3%AAs%2030%2C%20Ajuda%2C%20Lisboa" target="_blank" rel="noopener" class="btn btn-ghost">Abrir no mapa</a>
       </div>
     </div>
 
     <div class="visit-art">
-      <div class="card-stack">
-        <div class="postcard pc1">
-          <div class="pc-img" style="background-image:url('https://images.unsplash.com/photo-1528605248644-14dd04022da1?auto=format&fit=crop&w=900&q=80')"></div>
-          <span>Ajuda, 9h da manhã</span>
-        </div>
-        <div class="postcard pc2">
-          <div class="pc-img" style="background-image:url('https://images.unsplash.com/photo-1559925393-8be0ec4767c8?auto=format&fit=crop&w=900&q=80')"></div>
-          <span>café fresco</span>
-        </div>
-      </div>
+      <figure class="visit-photo visit-photo-1" data-reveal="clip">
+        <img loading="lazy" alt="Rua da Ajuda pela manhã" src="https://images.unsplash.com/photo-1528605248644-14dd04022da1?auto=format&fit=crop&w=900&q=80"/>
+        <figcaption>Ajuda, 9h da manhã</figcaption>
+      </figure>
+      <figure class="visit-photo visit-photo-2" data-reveal="clip" style="--i:3">
+        <img loading="lazy" alt="Chávena de café" src="https://images.unsplash.com/photo-1559925393-8be0ec4767c8?auto=format&fit=crop&w=900&q=80"/>
+        <figcaption>café fresco</figcaption>
+      </figure>
     </div>
   </div>
 </section>
@@ -304,9 +374,9 @@
 <footer class="foot">
   <div class="foot-inner">
     <div class="foot-brand">
-      <svg class="brand-mark big" viewBox="0 0 60 80" xmlns="http://www.w3.org/2000/svg">
-        <path d="M8,30 C8,16 20,8 30,8 C40,8 52,16 52,30 C52,38 48,42 44,43 C40,40 36,44 32,41 C28,44 24,40 20,43 C16,42 12,38 8,30 Z" fill="#6BB6B8" stroke="#F5F1E6" stroke-width="1.6"/>
-        <g stroke="#F5F1E6" stroke-width="1.4" fill="none" stroke-linecap="round">
+      <svg class="brand-mark big" viewBox="0 0 60 80" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path d="M8,30 C8,16 20,8 30,8 C40,8 52,16 52,30 C52,38 48,42 44,43 C40,40 36,44 32,41 C28,44 24,40 20,43 C16,42 12,38 8,30 Z" fill="#6BB6B8" stroke="#F5F0E4" stroke-width="1.6"/>
+        <g stroke="#F5F0E4" stroke-width="1.4" fill="none" stroke-linecap="round">
           <path d="M16,43 q-2,12 2,24"/>
           <path d="M24,44 q-2,14 2,26"/>
           <path d="M32,44 q2,14 -2,28"/>
@@ -333,6 +403,7 @@
   </div>
   <div class="foot-bottom">
     <span>© Água-Viva · feito com mãos e fermento</span>
+    <a href="#top" class="to-top">Voltar ao topo ↑</a>
   </div>
 </footer>
 </main>
